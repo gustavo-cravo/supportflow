@@ -23,6 +23,5 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(VehicleBrandSeeder::class);
-        $this->call(SupportFlowCommercialDemoSeeder::class);
     }
 }
