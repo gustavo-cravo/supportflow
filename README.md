@@ -1,211 +1,232 @@
-<div align="center">
-
-# ⚡ SupportFlow
-
-### Organize atendimentos. Acompanhe pendências. Não perca retornos.
-
-**Um painel pessoal para transformar conversas dispersas em um fluxo de suporte organizado, rastreável e fácil de acompanhar.**
-
-<p>
-  <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
-  <img alt="Vue.js 3" src="https://img.shields.io/badge/Vue.js-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white" />
-  <img alt="MySQL 8.4" src="https://img.shields.io/badge/MySQL-8.4-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-Frontend-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+<p align="center">
+  <img src="frontend/public/favicon.svg" alt="Ícone do SupportFlow" width="64" height="64">
 </p>
 
-**Projeto pessoal • API + SPA • Foco em produtividade no suporte técnico**
+<h1 align="center">SupportFlow</h1>
 
-</div>
+<p align="center">
+  Gestão operacional de suporte técnico em um só lugar, do registro do atendimento à análise de problemas recorrentes.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat&logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/Vue.js-3-35495E?style=flat&logo=vuedotjs&logoColor=4FC08D" alt="Vue.js 3">
+  <img src="https://img.shields.io/badge/MySQL-8.4-4479A1?style=flat&logo=mysql&logoColor=white" alt="MySQL 8.4">
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite 8">
+</p>
 
 ---
 
-## 💡 O problema que deu origem ao projeto
+## Índice
 
-No suporte técnico, nem todo atendimento termina quando a conversa acaba.
+- [Sobre o projeto](#sobre-o-projeto)
+- [Principais funcionalidades](#principais-funcionalidades)
+- [Tecnologias utilizadas](#tecnologias-utilizadas)
+- [Arquitetura do sistema](#arquitetura-do-sistema)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Instalação e configuração](#instalação-e-configuração)
+- [Qualidade e testes](#qualidade-e-testes)
+- [Documentação complementar](#documentação-complementar)
 
-Um cliente chama pelo WhatsApp, um consultor precisa verificar uma situação, outro setor fica responsável por uma resposta e, enquanto isso, novos atendimentos continuam chegando. Sem um acompanhamento centralizado, é fácil perder o contexto, esquecer retornos ou deixar pendências sem resolução.
+## Sobre o projeto
 
-O **SupportFlow** nasceu para resolver esse problema do dia a dia: reunir atendimentos, históricos, responsáveis pelo retorno e informações úteis **em um só lugar**.
+O **SupportFlow** centraliza informações da rotina operacional de equipes de suporte técnico. O projeto nasceu para uso individual e reúne o histórico de atendimentos, as ações pendentes e os retornos programados em uma interface em português brasileiro.
 
-> **A ideia é simples:** menos tempo tentando lembrar o que ficou pendente e mais tempo trabalhando na solução.
+Quando informações ficam espalhadas entre conversas e anotações, fica mais difícil retomar um caso, acompanhar um encaminhamento ou perceber que o mesmo problema voltou a ocorrer. O SupportFlow reúne esses registros e usa os vínculos entre atendimentos, sistemas e classificações para dar continuidade aos casos e identificar recorrências.
 
-## ✨ Funcionalidades
+## Principais funcionalidades
 
-| Recurso                              | O que permite fazer                                                                                              |
-| :----------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| 🗂️ **Gestão de atendimentos**        | Registrar e acompanhar cada interação de suporte com seu próprio histórico e situação.                           |
-| 👤 **Contatos e clientes separados** | Identificar quem entrou em contato e, quando aplicável, qual cliente ou empresa está relacionado ao atendimento. |
-| 🧩 **Sistemas atendidos**            | Associar cada atendimento a um sistema e desativar sistemas sem perder o histórico.                              |
-| 🔗 **Atendimentos relacionados**     | Conectar novos contatos a atendimentos anteriores sobre o mesmo problema, sem misturar seus encerramentos.       |
-| 📌 **Pendências e encaminhamentos**  | Manter visível o que ainda depende de retorno, análise ou ação de terceiros.                                     |
-| ⏰ **Lembretes internos**            | Organizar retornos de hoje, atrasados e próximos — vinculados a atendimentos ou independentes.                   |
-| 📚 **Consulta de soluções**          | Centralizar informações úteis para lidar com problemas recorrentes.                                              |
-| ✅ **Encerramento com contexto**     | Alertar sobre pendências abertas e registrar como a resolução foi confirmada.                                    |
+### Operação diária
 
-### 🔄 Como funciona na prática
+| Módulo                                    | O que permite fazer                                                                                                                                                                          |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dashboard operacional**                 | Consultar indicadores da rotina, atendimentos recentes, pendências em atraso e lembretes de hoje, atrasados e futuros.                                                                       |
+| **Atendimentos**                          | Registrar, filtrar, editar e acompanhar casos por situação. No encerramento, é possível registrar a solução e como ela foi confirmada.                                                       |
+| **Pendências**                            | Acompanhar ações com prazo opcional, vinculadas a um atendimento ou avulsas, e registrar sua conclusão. O encerramento de um atendimento com pendências abertas exige confirmação explícita. |
+| **Lembretes e retornos**                  | Agendar e concluir lembretes internos de acompanhamento, com vínculo opcional a um atendimento.                                                                                              |
+| **Histórico e atendimentos relacionados** | Vincular um novo contato a um atendimento anterior sobre o mesmo problema. Cada registro mantém sua própria situação e seu próprio encerramento.                                             |
+| **Base de conhecimento**                  | Consultar e registrar problemas recorrentes e procedimentos de resolução, com associação opcional a um sistema.                                                                              |
 
-```text
-Contato recebido
-       │
-       ▼
-Registrar atendimento
-       │
-       ▼
-Identificar sistema, contato e cliente (se houver)
-       │
-       ▼
-Investigar e documentar o problema
-       │
-       ├──► Criar pendência / encaminhamento
-       │                │
-       │                ▼
-       │         Agendar lembrete
-       │                │
-       │                ▼
-       │         Acompanhar retorno
-       │                │
-       └────────────────┘
-       │
-       ▼
-Registrar resolução e concluir atendimento
+### Cadastros e classificação
+
+| Módulo                                 | O que permite fazer                                                                                                                      |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Clientes e contatos**                | Manter cadastros independentes para identificar quem entrou em contato e qual cliente está relacionado ao atendimento, quando aplicável. |
+| **Sistemas**                           | Cadastrar e desativar sistemas atendidos, preservando as referências no histórico.                                                       |
+| **Categorias e subcategorias**         | Classificar um atendimento por categoria e múltiplas subcategorias, conforme as associações disponíveis para o sistema.                  |
+| **Identificação e histórico veicular** | Cadastrar veículos por placa, marca, modelo e linha, vinculá-los a atendimentos e consultar o histórico filtrável de cada veículo.       |
+
+### Métricas e relatórios
+
+| Módulo                                  | O que permite fazer                                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Métricas e indicadores**              | Filtrar atendimentos, acompanhar a evolução mensal, comparar volumes por sistema e classificação e consultar indicadores de recorrência veicular. |
+| **Relatório estatístico configurável**  | Selecionar seções, indicadores e agrupamentos do PDF com base nos filtros aplicados, com opção de pré-visualização.                               |
+| **Relatório analítico de atendimentos** | Selecionar registros e campos, configurar agrupamento e paginação e pré-visualizar o PDF com os detalhes dos casos.                               |
+| **Exportações**                         | Baixar métricas em PDF ou Excel (`.xlsx`) e gerar em PDF o relatório analítico ou a ficha de um atendimento individual.                           |
+
+## Tecnologias utilizadas
+
+As versões das dependências vêm dos arquivos de bloqueio do repositório. A versão do PHP é a usada no fluxo de integração contínua, e a do MySQL corresponde à série registrada no guia do banco de dados.
+
+| Responsabilidade          | Tecnologias                                                                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Backend**               | PHP 8.5, Laravel 13.37.0 e Eloquent                                                                                         |
+| **Frontend operacional**  | Vue 3.5.44, Vue Router 5.4.0, JavaScript e CSS                                                                              |
+| **Banco de dados**        | MySQL 8.4 no ambiente local documentado, SQLite em memória nos testes automatizados do backend                              |
+| **Ferramentas de build**  | Composer 2 e npm para dependências, Vite 8.3.5 em `frontend/` e Vite Plus 0.3.0 na raiz                                     |
+| **Geração de relatórios** | Blade e Dompdf 3.1.6 para PDF, PhpSpreadsheet 5.12.0 para Excel                                                             |
+| **Testes automatizados**  | Pest 5.3.3 e PHPUnit 13.4.3 no backend, Vitest 4.1.11, Vue Test Utils 2.5.1 e jsdom 30.1.3 no frontend                      |
+| **Qualidade de código**   | PHPStan 2.3.1 com Larastan 3.13.0, Laravel Pint 1.32.1, Prettier 3.9.6, `vue-tsc` 2.2.12 e verificação do Vite Plus na raiz |
+
+## Arquitetura do sistema
+
+O Laravel fica na raiz do repositório e expõe a API REST em `/api`. A interface operacional é uma aplicação de página única em `frontend/`. Ela usa o Vue Router para navegação e um cliente HTTP com `fetch`. Em desenvolvimento, o Vite encaminha as chamadas de `/api` ao Laravel em `127.0.0.1:8000`.
+
+```mermaid
+flowchart LR
+    UI["Navegador · SPA Vue"]
+    API["Laravel · API REST"]
+    DB[(MySQL)]
+    REPORTS["Serviços de relatórios"]
+
+    UI -->|Requisições HTTP em /api| API
+    API -->|JSON ou arquivo para download| UI
+    API -->|Eloquent| DB
+    API --> REPORTS
+    REPORTS -->|Consultas de dados| DB
+    REPORTS -->|PDF ou XLSX| API
 ```
 
-## 🎯 O que torna o SupportFlow diferente?
+Os controladores coordenam as requisições, os `FormRequest` validam as entradas e os recursos da API formatam as respostas JSON. As ações concentram operações como a gravação e a classificação de atendimentos. O Eloquent mapeia os relacionamentos, as migrations definem o esquema e os serviços de relatórios preparam os dados e os arquivos exportados. A rota web do Laravel renderiza a página inicial do starter kit Vue com Inertia.
 
-O projeto foi pensado para **uso individual**, a partir de situações reais da rotina de suporte. Por isso, prioriza rastreabilidade e praticidade em vez de processos complexos de uma central multiusuário.
+### Validação e segurança
 
-- **Um novo contato é um novo atendimento:** mesmo quando trata de um problema antigo, o histórico fica relacionado sem perder a individualidade de cada registro.
-- **Uma pendência não desaparece com o encerramento:** o sistema alerta sobre itens abertos e permite encerrar de forma consciente.
-- **A resolução pode ser confirmada por diferentes fontes:** cliente ou setor responsável, conforme o caso.
-- **O histórico importa:** sistemas inativos continuam identificados nos atendimentos anteriores.
+- A API valida campos, referências e regras de negócio, incluindo a compatibilidade da classificação com o sistema e a prevenção de ciclos entre atendimentos relacionados.
+- Chaves estrangeiras preservam a integridade dos vínculos. A gravação de atendimentos usa transações para manter o registro e suas classificações consistentes.
+- As respostas das exportações usam `Cache-Control: private, no-store` e `X-Content-Type-Options: nosniff`.
+- As rotas da API aceitam requisições sem autenticação. O uso previsto para a configuração atual é local.
 
-> **Nota:** o SupportFlow não é uma integração automática com o WhatsApp. O registro e o acompanhamento são feitos pelo usuário no painel, e os lembretes são internos, sem notificações externas nesta fase.
-
-## 🏗️ Tecnologias e arquitetura
-
-| Camada                 | Tecnologia                        |
-| :--------------------- | :-------------------------------- |
-| **Backend / API**      | PHP + Laravel 13                  |
-| **Frontend**           | Vue 3 + Vite                      |
-| **Banco de dados**     | MySQL 8.4                         |
-| **Comunicação**        | API HTTP entre frontend e backend |
-| **Controle de versão** | Git + GitHub                      |
-
-**Organização geral do repositório:**
+## Estrutura do projeto
 
 ```text
 supportflow/
-├── app/                 # Lógica da aplicação Laravel
-├── database/            # Migrations e seeders
-├── routes/              # Rotas da aplicação e API
-├── tests/               # Testes do backend
-├── frontend/            # Aplicação Vue 3 / Vite
-├── composer.json
-└── README.md
+├── app/
+│   ├── Actions/            # Operações e regras de negócio
+│   ├── Http/               # Controladores, validação e respostas da API
+│   ├── Models/             # Entidades e relacionamentos do Eloquent
+│   └── Services/           # Métricas e geração de relatórios
+├── database/
+│   ├── migrations/        # Esquema e evolução do banco
+│   └── seeders/            # Catálogos e cargas de demonstração e teste
+├── docs/                   # Guias técnicos e roteiros de validação
+├── frontend/
+│   ├── public/             # Arquivos estáticos da interface
+│   └── src/                # Telas, componentes, rotas, cliente HTTP e testes
+├── resources/views/reports/ # Modelos Blade dos relatórios
+├── routes/                  # Rotas web e da API
+└── tests/                   # Testes e utilitários de validação do backend
 ```
 
-## 🚀 Executando localmente
+## Instalação e configuração
 
 ### Pré-requisitos
 
-- PHP e Composer compatíveis com a versão do Laravel do projeto.
-- Node.js e npm.
-- MySQL 8.4 (ou versão compatível).
-- Git.
+- Git, PHP 8.5 e Composer 2. Habilite o PDO para MySQL (`pdo_mysql`) e as extensões exigidas pelo `composer.lock`, incluindo DOM, GD, Mbstring e Zip. Para os testes do backend, habilite também `pdo_sqlite`.
+- Node.js 22.22.2 ou posterior na série 22, com npm. Essa versão atende aos requisitos do frontend e do jsdom registrados no arquivo de bloqueio.
+- MySQL 8.4 em execução e acesso a um banco de desenvolvimento.
 
-Os exemplos abaixo usam **PowerShell no Windows 11**. Execute os comandos a partir da pasta raiz do projeto, exceto quando indicado.
+Os comandos a seguir usam PowerShell no Windows.
 
-### 1. Preparar o backend
+### 1. Clonar e configurar o backend
+
+Informe a URL de clonagem fornecida pelo repositório ao executar o primeiro comando.
 
 ```powershell
+$repositorio = Read-Host 'URL de clonagem do SupportFlow'
+git clone $repositorio supportflow
+Set-Location supportflow
 composer install
+
 if (-not (Test-Path .env)) {
     Copy-Item .env.example .env
     php artisan key:generate
 }
 ```
 
-> Se o arquivo `.env` já existir, ele será preservado. Se estiver sem `APP_KEY`, execute `php artisan key:generate` apenas após verificar a configuração existente.
-
-Crie um banco de dados vazio chamado `supportflow` e ajuste as configurações no arquivo `.env`:
+Se já houver um `.env` com `APP_KEY` vazia, execute `php artisan key:generate`. Crie um banco MySQL vazio chamado `supportflow` ou escolha outro nome e ajuste o `.env` com os dados do seu ambiente.
 
 ```dotenv
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=supportflow
-DB_USERNAME=seu_usuario
-DB_PASSWORD=sua_senha
+DB_USERNAME=seu_usuario_local
+DB_PASSWORD=sua_senha_local
 ```
 
-Depois, execute:
+### 2. Aplicar migrations e carregar dados opcionais
+
+Na raiz do projeto, aplique as migrations.
 
 ```powershell
 php artisan migrate
-php artisan serve
 ```
 
-Por padrão, o servidor do Laravel fica disponível em `http://127.0.0.1:8000`.
-
-### 2. Iniciar o frontend
-
-Abra **outro terminal**:
+Para importar o catálogo de marcas em um banco novo, execute o primeiro seeder abaixo. Para explorar os fluxos com dados fictícios em um banco de desenvolvimento, execute também o segundo, depois do catálogo.
 
 ```powershell
-cd frontend
-npm install
-npm run dev
+php artisan db:seed --class=VehicleBrandSeeder
+php artisan db:seed --class=SupportFlowCommercialDemoSeeder
 ```
 
-Abra no navegador o endereço mostrado pelo Vite no terminal. Caso o frontend utilize uma variável de ambiente para a URL da API, configure-a conforme o arquivo de exemplo ou a configuração existente no projeto.
+### 3. Iniciar a API e a interface
 
-### 3. Popular dados de demonstração (opcional)
-
-Se os seeders de teste estiverem configurados no projeto, execute na raiz:
+Na raiz, inicie o servidor da API.
 
 ```powershell
-php artisan db:seed
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-**⚠️ Atenção:** execute seeders e operações de limpeza apenas em um banco de desenvolvimento. Confira o conteúdo dos seeders antes de rodá-los em um banco com dados que precisam ser preservados.
-
-## 🧪 Qualidade e testes
-
-O desenvolvimento inclui verificações automatizadas de backend e frontend, além de testes dos fluxos de uso.
-
-Na raiz do projeto:
+Em outro terminal, a partir da raiz, instale as dependências da interface e inicie o Vite.
 
 ```powershell
-php artisan test
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
 ```
 
-No frontend:
+Abra a URL indicada pelo Vite, normalmente `http://localhost:5173`. O navegador faz as chamadas em `/api`, e o Vite as encaminha ao Laravel pelo proxy definido em `frontend/vite.config.js`.
+
+### 4. Gerar o build de produção
+
+Com as dependências já instaladas, gere o build dentro de `frontend/`.
 
 ```powershell
-cd frontend
-npm run build
+npm.cmd run build
 ```
 
-Para consultar os demais comandos de teste e validação disponíveis no frontend, utilize `npm run`.
+O build da interface fica em `frontend/dist/`. Para servi-lo, configure o servidor para encaminhar `/api` ao Laravel e servir `index.html` nas rotas da SPA. Para compilar os assets da página Inertia e executar as verificações do starter kit, use `npm.cmd ci` e `npm.cmd run build` na raiz do repositório.
 
-## 🛣️ Próximos passos
+## Qualidade e testes
 
-O SupportFlow é um projeto em evolução. As prioridades futuras podem incluir melhorias na experiência do painel, relatórios e indicadores, novas formas de busca no histórico e outras automações que façam sentido no uso diário — sem perder a simplicidade que motivou sua criação.
+| Escopo                                                                            | Diretório                                        | Comando                                                                                              |
+| --------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Testes do Laravel com Pest e SQLite em memória                                    | Raiz                                             | `php artisan test`                                                                                   |
+| Análise estática do PHP com PHPStan e Larastan                                    | Raiz                                             | `composer types:check`                                                                               |
+| Verificação de formatação PHP com Pint                                            | Raiz                                             | `composer lint:check`                                                                                |
+| Verificações do Vite Plus e tipos do starter kit, análise PHP e testes do backend | Raiz, com as dependências npm da raiz instaladas | `composer ci:check`                                                                                  |
+| Testes de componentes e fluxos da interface                                       | `frontend/`                                      | `npm.cmd run test:unit -- --run`                                                                     |
+| Verificação de formatação da interface e de suas configurações                    | `frontend/`                                      | `npm.cmd exec prettier -- --check src/ vite.config.js vite.qa.config.js vitest.config.js index.html` |
 
-## 👨‍💻 Sobre o projeto
+Os testes do backend exercitam a API, os relacionamentos, as regras de encerramento e os relatórios. Os do frontend cobrem formulários, filtros, fluxos de navegação e downloads. A integração contínua no GitHub Actions valida as migrations em SQLite, compila os dois projetos JavaScript e roda as verificações e suítes automatizadas. Para validação no navegador com uma base descartável, consulte o [roteiro de validação funcional](docs/validation.md).
 
-O SupportFlow é um **projeto pessoal de desenvolvimento full stack**, criado para colocar em prática conhecimentos de Laravel, Vue e modelagem de dados enquanto resolve uma necessidade concreta de organização no suporte técnico.
+## Documentação complementar
 
-Seu propósito vai além de registrar chamados: é construir um fluxo de trabalho mais claro, consistente e confiável.
-
----
-
-<div align="center">
-
-### ⚡ SupportFlow
-
-**Cada atendimento tem uma história. Cada pendência merece acompanhamento.**
-
-_Desenvolvido a partir de problemas reais, para tornar o suporte mais organizado._
-
-</div>
+| Tema                              | Guias                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Arquitetura e integração**      | [API REST](docs/api.md) · [Frontend](docs/frontend.md) · [Banco de dados](docs/database.md)                                                                                                                                                                                                                                           |
+| **Cadastros e regras de negócio** | [CPF e CNPJ no cadastro de clientes](docs/customer-document.md) · [Categorias e subcategorias](docs/problem-categories.md) · [Classificação de atendimentos](docs/ticket-classification.md) · [Múltiplas subcategorias](docs/ticket-multiple-subcategories.md) · [Identificação e histórico veicular](docs/vehicle-identification.md) |
+| **Métricas e relatórios**         | [Aba Métricas](docs/dashboard-metrics.md) · [Indicadores e filtros](docs/ticket-metrics.md) · [Relatórios estatísticos](docs/statistical-reports.md) · [Relatório analítico](docs/analytical-ticket-report.md) · [PDF individual](docs/ticket-pdf-export.md)                                                                          |
+| **Dados fictícios**               | [Demonstração comercial](docs/commercial-demo-data.md) · [Dados de validação](docs/demo-data.md)                                                                                                                                                                                                                                      |
+| **Qualidade e validação**         | [Integração contínua](docs/ci.md) · [Validação funcional](docs/validation.md) · [Auditoria do PDF estatístico](docs/statistical-reports-validation.md) · [Auditoria do relatório analítico](docs/analytical-ticket-report-audit.md)                                                                                                   |

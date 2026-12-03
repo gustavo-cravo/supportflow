@@ -25,9 +25,11 @@ function configuredMetricsSelection(array $sections, ?string $title = null, ?str
 
 function configuredMetricsText(string $bytes): string
 {
-    preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $bytes, $matches);
+    preg_match_all('~/Length\s+(\d+)\s*>>\s*stream\r?\n~', $bytes, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
     $snippets = [];
-    foreach ($matches[1] as $stream) {
+    foreach ($matches as [[$header, $offset], [$length]]) {
+        // A compressed stream can end with a carriage return in its payload.
+        $stream = substr($bytes, $offset + strlen($header), (int) $length);
         $content = @gzuncompress($stream) ?: $stream;
         if (! str_contains($content, ' TJ')) {
             continue;
@@ -478,6 +480,8 @@ test('repeats category context on continued problem and ranking tables', functio
 });
 
 test('blocks a typographically separated plate in report identification and omits it from a stored model', function () {
+    // This issuance time produces a compressed stream ending in a carriage return.
+    $this->travelTo(CarbonImmutable::parse('2026-12-03 13:35:00 UTC'));
     $fixture = new VehicleMetricsFixture;
     $plate = 'HFS‑4456';
     $fixture->car->update(['model_description' => 'Série de teste '.$plate]);
