@@ -27,12 +27,21 @@ function analyticalPdf(array $configuration = [], array $filters = []): string
     );
 }
 
+/** @return iterable<string> */
+function analyticalPdfStreams(string $bytes): iterable
+{
+    preg_match_all('~/Length\s+(\d+)\s*>>\s*stream\r?\n~', $bytes, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+    foreach ($matches as [[$header, $offset], [$length]]) {
+        // A compressed stream can end with a carriage return in its payload.
+        $stream = substr($bytes, $offset + strlen($header), (int) $length);
+        yield @gzuncompress($stream) ?: $stream;
+    }
+}
+
 function analyticalPdfPages(string $bytes): array
 {
-    preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $bytes, $matches);
     $pages = [];
-    foreach ($matches[1] as $stream) {
-        $content = @gzuncompress($stream) ?: $stream;
+    foreach (analyticalPdfStreams($bytes) as $content) {
         if (! str_contains($content, ' TJ')) {
             continue;
         }
@@ -58,9 +67,7 @@ function analyticalPdfOnly(int ...$ids): array
 function analyticalPdfPosition(string $bytes, string $text): array
 {
     $encoded = preg_quote(mb_convert_encoding($text, 'UTF-16BE', 'UTF-8'), '~');
-    preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $bytes, $streams);
-    foreach ($streams[1] as $stream) {
-        $content = @gzuncompress($stream) ?: $stream;
+    foreach (analyticalPdfStreams($bytes) as $content) {
         if (preg_match('~BT ([\d.]+) ([\d.]+) Td /F\d+ ([\d.]+) Tf +\[\('.$encoded.'\)\] TJ ET~', $content, $match)) {
             return ['x' => (float) $match[1], 'y' => (float) $match[2], 'size' => (float) $match[3]];
         }
@@ -374,6 +381,8 @@ test('serves the real PDF with the effective count, safe filename and both priva
 });
 
 test('renders the filtered selection across listing pages without duplicates', function (string $mode) {
+    // At this issuance time, the first compressed page stream can end with a carriage return.
+    $this->travelTo(CarbonImmutable::parse('2026-12-03 13:55:28 UTC'));
     $fixture = new Fixture;
     $titles = [];
     $ids = [];
